@@ -43,7 +43,13 @@ $('#albumPrev').addEventListener('click',()=>showPage(currentPage-1));
 $('#albumNext').addEventListener('click',()=>showPage(currentPage+1));
 document.addEventListener('click',e=>{
   const anchor=e.target.closest('a[href="#projects"],a[href="#level-design"],a[href="#systems"]');
-  if(anchor){e.preventDefault();showPage(pageIds.indexOf(anchor.getAttribute('href').slice(1)));}
+  if(anchor){
+    e.preventDefault();
+    showPage(pageIds.indexOf(anchor.getAttribute('href').slice(1)));
+    if(anchor.getAttribute('href') === '#projects'){
+      album.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }
 });
 window.addEventListener('hashchange',pageFromHash);
 document.addEventListener('keydown',e=>{
