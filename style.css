@@ -499,3 +499,153 @@
     repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, transparent 1px 5px),
     linear-gradient(145deg, #211d1a 0%, #11100f 58%, #1b120e 100%);
 }
+
+
+/* --- RETOUCHES : pages plus lisibles, album à 80 %, suppression de l'aide de navigation --- */
+@media (min-width: 801px) {
+  .album-viewport {
+    width: min(80vw, 1680px);
+    margin-inline: auto;
+  }
+}
+@media (max-width: 800px) {
+  .album-viewport {
+    width: 100%;
+    margin-inline: 0;
+  }
+}
+
+/* Fonds réellement opaques pour les pages Projets et Systèmes */
+#projects,
+#systems {
+  background-color: #151311 !important;
+  background-image: linear-gradient(145deg, #24201d 0%, #11100f 58%, #1c130f 100%) !important;
+}
+#projects::before,
+#systems::before {
+  display: none !important;
+}
+
+/* L'aide "Glisser pour changer de page" et son encadrement sont supprimés */
+.album-hint {
+  display: none !important;
+}
+
+
+/* --- TECH TEXT HOVER : effet de révélation typographique au survol --- */
+/* Adaptation native CSS pour ce portfolio HTML/CSS/JS (sans dépendance React). */
+.hero-title,
+.skills-heading h2,
+.skill-card h3,
+.section-title-row h2,
+.project-card h3,
+.ld-intro h2,
+.ld-block h3,
+.system-card h3,
+#systems h2,
+#systems h3 {
+  --tech-ink: currentColor;
+  position: relative;
+  isolation: isolate;
+  transition: color .22s ease, filter .22s ease;
+  cursor: default;
+}
+.hero-title:hover,
+.skills-heading h2:hover,
+.skill-card h3:hover,
+.section-title-row h2:hover,
+.project-card h3:hover,
+.ld-intro h2:hover,
+.ld-block h3:hover,
+.system-card h3:hover,
+#systems h2:hover,
+#systems h3:hover {
+  color: transparent;
+  background-image:
+    repeating-linear-gradient(0deg,
+      #ffad45 0 1.4px,
+      transparent 1.4px 3.5px);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 7px rgba(255, 145, 36, .34));
+  animation: techTextSweep 1.15s linear infinite;
+}
+.hero-title:hover em {
+  color: transparent;
+  background-image: repeating-linear-gradient(0deg,
+    #ffad45 0 1.4px, transparent 1.4px 3.5px);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.hero-title::after,
+.skills-heading h2::after,
+.skill-card h3::after,
+.section-title-row h2::after,
+.project-card h3::after,
+.ld-intro h2::after,
+.ld-block h3::after,
+.system-card h3::after,
+#systems h2::after,
+#systems h3::after {
+  content: "";
+  position: absolute;
+  inset: -12% -3%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    radial-gradient(circle, #ff9a32 0 1.3px, transparent 1.8px),
+    radial-gradient(circle, currentColor 0 1px, transparent 1.7px),
+    radial-gradient(circle, #ffd08a 0 1px, transparent 1.8px),
+    radial-gradient(circle, #ff9a32 0 1.2px, transparent 1.8px),
+    radial-gradient(circle, currentColor 0 1px, transparent 1.7px);
+  background-size: 37px 29px, 53px 41px, 61px 33px, 47px 57px, 73px 49px;
+  background-position: 0 0, 12px 8px, 25px 13px, 7px 22px, 31px 4px;
+  transition: opacity .2s ease;
+}
+.hero-title:hover::after,
+.skills-heading h2:hover::after,
+.skill-card h3:hover::after,
+.section-title-row h2:hover::after,
+.project-card h3:hover::after,
+.ld-intro h2:hover::after,
+.ld-block h3:hover::after,
+.system-card h3:hover::after,
+#systems h2:hover::after,
+#systems h3:hover::after {
+  opacity: .7;
+  animation: techTextSpecks .9s steps(3, end) infinite;
+}
+@keyframes techTextSweep {
+  from { background-position: 0 0; }
+  to { background-position: 0 14px; }
+}
+@keyframes techTextSpecks {
+  0% { transform: translate3d(-2px, 1px, 0); }
+  50% { transform: translate3d(2px, -2px, 0); }
+  100% { transform: translate3d(-1px, 2px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-title:hover,
+  .skills-heading h2:hover,
+  .skill-card h3:hover,
+  .section-title-row h2:hover,
+  .project-card h3:hover,
+  .ld-intro h2:hover,
+  .ld-block h3:hover,
+  .system-card h3:hover,
+  #systems h2:hover,
+  #systems h3:hover,
+  .hero-title:hover::after,
+  .skills-heading h2:hover::after,
+  .skill-card h3:hover::after,
+  .section-title-row h2:hover::after,
+  .project-card h3:hover::after,
+  .ld-intro h2:hover::after,
+  .ld-block h3:hover::after,
+  .system-card h3:hover::after,
+  #systems h2:hover::after,
+  #systems h3:hover::after {
+    animation: none;
+  }
+}
