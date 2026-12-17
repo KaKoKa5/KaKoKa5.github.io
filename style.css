@@ -576,3 +576,30 @@ body:has(dialog[open]) { overflow:hidden; }
 .contact > .section-kicker { justify-content:flex-end; }
 .hero-mail span { letter-spacing:.04em; overflow-wrap:anywhere; }
 .hero-mail:is(:hover,:focus-visible) span { border-color:var(--orange); text-decoration:underline; text-underline-offset:3px; }
+
+/* Fiche La Casa Leone */
+.casa { --space:clamp(18px,3vw,48px); padding:var(--space); background:#151210; }
+.casa-cover,.casa-row { display:grid; align-items:center; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space); }
+.casa-cover { grid-template-columns:minmax(0,2.4fr) minmax(180px,1fr); padding-bottom:var(--space); }
+.casa-cover img,.casa video,.casa iframe { display:block; width:100%; height:auto; border:0; background:#0b0908; }
+.casa-cover img { max-height:47vh; object-fit:contain; }
+.casa-cover aside { padding-left:20px; border-left:2px solid var(--orange); }
+.casa h3,.casa h4 { margin:0 0 18px; font:800 clamp(26px,2.8vw,48px)/1 var(--display); text-transform:uppercase; color:white; }
+.casa h4 { font-size:clamp(23px,2.15vw,36px); }
+.casa strong,.casa-trailer a,.casa-links div a { color:var(--yellow); font:600 12px/1.5 var(--mono); }
+.casa ul { list-style:none; margin:9px 0 0; padding:0; line-height:1.75; }
+.casa-row,.casa-links { border-top:1px solid #49372b; padding-block:var(--space); }
+.casa p { color:#e4dcd4; font-size:clamp(14px,1.08vw,17px); line-height:1.65; margin:0; }
+.casa p+p,.casa p+.button { margin-top:1em; }
+.casa iframe { aspect-ratio:16/9; }
+.casa-trailer a { display:inline-block; margin-top:10px; }
+.casa-links { display:flex; align-items:center; justify-content:space-between; padding-bottom:0; gap:18px; flex-wrap:wrap; }
+.casa-links div { display:grid; gap:12px; }
+.casa .button-hot { background:#ff801f; color:#1b1008; font-size:13px; padding:15px 26px; }
+.casa .button-hot:hover { background:#ffad54; }
+@media(max-width:900px){
+ .casa-row,.casa-cover { grid-template-columns:minmax(0,1fr); }
+ .casa-row video:first-child { order:1; }
+ .casa-cover li { display:inline; }
+ .casa-cover li+li::before { content:" · "; color:var(--orange); }
+}

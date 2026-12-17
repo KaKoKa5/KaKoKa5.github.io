@@ -48,14 +48,63 @@ $$('.filter').forEach(btn=>btn.addEventListener('click',()=>{$$('.filter').forEa
 // Project details: a large, keyboard-accessible zoomed view.
 const projectDialog=$('#projectDialog'),projectDialogBody=$('#projectDialogBody');
 let projectTrigger=null;
+function casaLeoneDetails(card) {
+  const local=(fr,en)=>language==='fr'?fr:en;
+  const section=document.createElement('article');
+  section.className='casa';
+  const itch=$('.project-link',card).href;
+  const play='<a class="button button-hot" href="'+itch+'" target="_blank" rel="noopener noreferrer">'+local('JOUER','PLAY')+' ↗</a>';
+  const demo=(file,label)=>`<video controls playsinline preload="metadata" aria-label="${label}" src="assets/casa-leone/${file}.mp4"></video>`;
+  section.innerHTML=`
+    <header class="casa-cover">
+      <aside><h3 id="projectDialogTitle">LA CASA LEONE</h3>
+        <strong>${local('MON RÔLE','MY ROLE')}</strong>
+        <ul>${$('.role-line span',card).textContent.split(' · ').map(role=>'<li>'+role+'</li>').join('')}</ul>
+      </aside>
+    </header>
+    <div class="casa-row">
+      <div>
+        <p>${local('Nous avons créé La Casa Leone en partenariat avec l’APEL du Rhône pour sensibiliser les enfants au harcèlement scolaire. Ici, un restaurant italien remplace l’école. Vos collègues, des animaux, incarnent différents profils de harceleurs.', 'We created La Casa Leone with APEL du Rhône to raise awareness of school bullying. An Italian restaurant takes the place of the school, and your animal coworkers portray different types of bullies.')}</p>
+        <p>${local('Chaque fin invite les enfants à réfléchir, sans jugement, à une question. Comment réagir lorsqu’on est victime ou témoin de harcèlement ?', 'Each ending invites children to consider a question without fear of judgment. What can you do if you experience or witness bullying?')}</p>
+        ${play}
+      </div>
+      ${demo('trailer',local('Bande-annonce de La Casa Leone','La Casa Leone trailer'))}
+    </div>
+    <div class="casa-row">
+      ${demo('tables',local('Réservation des tables','Table reservations'))}
+      <div><h4>${local('La gestion des tables','Managing tables')}</h4>
+        <p>${local('Le restaurant est un système à part entière. Il connaît le nombre de tables, le menu proposé par la cuisine et les horaires d’ouverture.', 'The restaurant is a system in its own right. It tracks the number of tables, the kitchen’s menu and the opening hours.')}</p>
+        <p>${local('Chaque table garde en mémoire le groupe qui s’y installe. Elle lui est réservée jusqu’à la fin du repas, puis se libère. Le joueur peut ainsi interagir avec toute la table en une seule fois, sans avoir à s’adresser à chaque client.', 'Each table keeps track of the group seated there. It stays reserved for that group until the meal ends, then becomes available again. This lets the player interact with the entire table in one go instead of addressing each customer individually.')}</p>
+      </div>
+    </div>
+    <div class="casa-row">
+      <div><h4>${local('La patience des clients','Customer patience')}</h4>
+        <p>${local('Les PNJ utilisent le composant NavMeshAgent de Unity pour se déplacer. Pour leur IA, j’ai conçu une machine à états modulaire et évolutive. Chaque PNJ réagit aux événements selon sa propre logique.', 'NPCs use Unity’s NavMeshAgent to move around. I designed a modular, extensible state machine for their AI. Each NPC responds to events according to its own logic.')}</p>
+        <p>${local('Dans cette démonstration, chaque état correspond à un niveau de patience du client.', 'In this demo, each state represents a different level of customer patience.')}</p>
+      </div>
+      ${demo('pnj',local('États de patience des PNJ','NPC patience states'))}
+    </div>
+    <nav class="casa-links" aria-label="La Casa Leone">
+      ${play}
+      <div><a href="https://github.com/KaKoKa5/CasaLeone" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="${itch}" target="_blank" rel="noopener noreferrer">itch.io ↗</a></div>
+    </nav>`;
+  const cover=$('.project-image img',card).cloneNode();
+  $('.casa-cover',section).prepend(cover);
+  return section;
+}
 function openProject(card,trigger){
   projectTrigger=trigger;
-  const image=$('.project-image',card).cloneNode(true);
-  $('.image-open',image)?.remove();
-  const info=$('.project-info',card).cloneNode(true);
-  $('.project-expand',info)?.remove();
-  $('h3',info).id='projectDialogTitle';
-  projectDialogBody.replaceChildren(image,info);
+  if(card.dataset.project==='casa-leone'){
+    projectDialogBody.replaceChildren(casaLeoneDetails(card));
+  } else {
+    const image=$('.project-image',card).cloneNode(true);
+    $('.image-open',image)?.remove();
+    const info=$('.project-info',card).cloneNode(true);
+    $('.project-expand',info)?.remove();
+    $('h3',info).id='projectDialogTitle';
+    projectDialogBody.replaceChildren(image,info);
+  }
   projectDialog.showModal();
   projectDialog.scrollTop=0;
   $('.project-dialog-close').focus();
