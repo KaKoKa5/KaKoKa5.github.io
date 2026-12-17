@@ -93,10 +93,45 @@ function casaLeoneDetails(card) {
   $('.casa-cover',section).prepend(cover);
   return section;
 }
+function soulMachineDetails(card) {
+  const local=(fr,en)=>language==='fr'?fr:en;
+  const panel=document.createElement('article');
+  panel.className='soul-detail';
+  panel.innerHTML=`
+    <header class="soul-cover">
+      <img src="assets/soul-machine/banner.webp" width="1295" height="657" alt="Soul Machine">
+      <div>
+        <h3 id="projectDialogTitle">SOUL MACHINE</h3>
+        <strong>${local('MON RÔLE','MY ROLE')}</strong>
+        <p>Gameplay Programmer</p>
+      </div>
+    </header>
+    <div class="soul-gameplay">
+      <div>
+        <p>${local('Pendant cette game jam d’une semaine sur le thème « Au-delà des limites », j’ai développé le gameplay de Soul Machine.', 'During this week-long game jam themed “Cranked to 11”, I developed the gameplay for Soul Machine.')}</p>
+        <p>${local('J’ai programmé toute la logique du système de contrats. En remplissant les objectifs de ces contrats, le joueur pouvait gagner des billes supplémentaires.', 'I programmed the logic behind the contract system. Players could earn extra balls by completing contract objectives.')}</p>
+        <p>${local('Je me suis aussi chargé du flipper et de son game feel.', 'I also worked on the pinball mechanics and how they felt to play.')}</p>
+        <a class="button button-hot" href="${$('.project-link',card).href}" target="_blank" rel="noopener noreferrer">${local('JOUEZ','PLAY')}</a>
+      </div>
+      <video controls playsinline preload="metadata" aria-label="Soul Machine — Gameplay" src="assets/soul-machine/gameplay.mp4"></video>
+    </div>
+    <figure class="soul-reviews">
+      <figcaption>${local('Retours des joueurs','Player feedback')}</figcaption>
+      <a href="assets/soul-machine/feedback.webp" target="_blank" rel="noopener noreferrer">
+        <img src="assets/soul-machine/feedback.webp" width="1027" height="757" alt="${local('Agrandir les trois avis sur les graphismes, la physique et le contrôle de la bille','Enlarge three reviews about the art, physics and ball control')}">
+      </a>
+    </figure>
+    <div class="soul-actions">
+      <a class="soul-source" href="${$('.project-link',card).href}" target="_blank" rel="noopener noreferrer">itch.io ↗</a>
+    </div>`;
+  return panel;
+}
 function openProject(card,trigger){
   projectTrigger=trigger;
   if(card.dataset.project==='casa-leone'){
     projectDialogBody.replaceChildren(casaLeoneDetails(card));
+  } else if(card.dataset.project==='soul-machine'){
+    projectDialogBody.replaceChildren(soulMachineDetails(card));
   } else {
     const image=$('.project-image',card).cloneNode(true);
     $('.image-open',image)?.remove();
